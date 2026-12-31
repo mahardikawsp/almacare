@@ -1,0 +1,569 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// Enums
+// =============================================================================
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum IdempotencyStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum MediaPurpose {
+  CHILD_AVATAR
+  JOURNAL_PHOTO
+  MENU_PHOTO
+}
+
+// =============================================================================
+// System, Auth, Multi-Login & Infrastructure
+// =============================================================================
+
+model User {
+  id               String    @id @default(uuid()) @db.Uuid
+  phone            String    @unique @db.VarChar(20)
+  name             String    @db.VarChar(120)
+  pinHash          String    @map("pin_hash") @db.Text
+  appName          String    @default("Alma Care") @map("app_name") @db.VarChar(100)
+  role             UserRole  @default(USER)
+  failedLoginCount Int       @default(0) @map("failed_login_count")
+  lockedUntil      DateTime? @map("locked_until")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  sessions           UserSession[]
+  idempotencyKeys    IdempotencyKey[]
+  mediaFiles         MediaFile[]
+  auditLogs          AuditLog[]
+  children           ChildProfile[]
+  growthRecords      GrowthRecord[]
+  vaccinationRecords VaccinationRecord[]
+  milestoneLogs      MilestoneLog[]
+  monitoringLogs     MonitoringLog[]
+  activityLogs       ActivityLog[]
+  dailyMenus         DailyMenu[]
+  mealLogs           MealLog[]
+  scheduleCategories ScheduleCategory[]
+  scheduleMembers    ScheduleMember[]
+  dailySchedules     DailySchedule[]
+  scheduleLogs       ScheduleLog[]
+  journalTags        JournalTag[]
+  journalEntries     JournalEntry[]
+  poopLogs           PoopLog[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  deviceId         String    @map("device_id") @db.VarChar(120)
+  deviceName       String    @default("Unknown Device") @map("device_name") @db.VarChar(120)
+  refreshTokenHash String    @unique @map("refresh_token_hash") @db.VarChar(128)
+  ipAddress        String?   @map("ip_address") @db.VarChar(64)
+  userAgent        String?   @map("user_agent") @db.VarChar(255)
+  lastActiveAt     DateTime  @default(now()) @map("last_active_at")
+  expiresAt        DateTime  @map("expires_at")
+  revokedAt        DateTime? @map("revoked_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+model IdempotencyKey {
+  id             String            @id @default(uuid()) @db.Uuid
+  userId         String?           @map("user_id") @db.Uuid
+  scope          String            @db.VarChar(180)
+  key            String            @db.VarChar(128)
+  requestHash    String            @map("request_hash") @db.VarChar(64)
+  status         IdempotencyStatus @default(PROCESSING)
+  responseStatus Int?              @map("response_status")
+  responseBody   Json?             @map("response_body")
+  expiresAt      DateTime          @map("expires_at")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([scope, userId, key])
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+model MediaFile {
+  id            String       @id @default(uuid()) @db.Uuid
+  userId        String       @map("user_id") @db.Uuid
+  purpose       MediaPurpose
+  driveFileId   String       @unique @map("drive_file_id") @db.VarChar(160)
+  driveFolderId String?      @map("drive_folder_id") @db.VarChar(160)
+  originalName  String       @map("original_name") @db.VarChar(255)
+  mimeType      String       @map("mime_type") @db.VarChar(100)
+  sizeBytes     Int          @map("size_bytes")
+  sha256        String       @db.VarChar(64)
+  createdAt     DateTime     @default(now()) @map("created_at")
+  deletedAt     DateTime?    @map("deleted_at")
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  childAvatars   ChildProfile[]
+  dailyMenuFiles DailyMenu[]
+  journalPhotos  JournalEntry[]
+
+  @@index([userId, purpose, deletedAt])
+  @@index([userId, sha256])
+  @@map("media_files")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  sessionId  String?  @map("session_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String?  @map("entity_type") @db.VarChar(80)
+  entityId   String?  @map("entity_id") @db.VarChar(120)
+  metadata   Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+// =============================================================================
+// Global Master Data (Read-Only for Users, Seeded)
+// =============================================================================
+
+model Milestone {
+  id               String   @id @db.VarChar(80)
+  category         String   @db.VarChar(100)
+  title            String   @db.VarChar(200)
+  description      String   @db.Text
+  expectedAgeMin   Int      @map("expected_age_min")
+  expectedAgeMax   Int      @map("expected_age_max")
+  observationGuide String   @default("") @map("observation_guide") @db.Text
+  sourceRef        String   @default("Buku KIA") @map("source_ref") @db.VarChar(120)
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  logs MilestoneLog[]
+
+  @@map("milestones")
+}
+
+model Vaccination {
+  id                  String   @id @db.VarChar(80)
+  vaccineName         String   @map("vaccine_name") @db.VarChar(160)
+  doseNumber          Int      @default(1) @map("dose_number")
+  recommendedAgeLabel String   @map("recommended_age_label") @db.VarChar(80)
+  description         String   @default("") @db.Text
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  records VaccinationRecord[]
+
+  @@map("vaccinations")
+}
+
+model ActivityCategory {
+  id     String @id @db.VarChar(80)
+  nameId String @map("name_id") @db.VarChar(120)
+
+  activities Activity[]
+
+  @@map("activity_categories")
+}
+
+model Activity {
+  id              String   @id @db.VarChar(80)
+  categoryId      String   @map("category_id") @db.VarChar(80)
+  title           String   @db.VarChar(200)
+  difficulty      String   @default("Mudah") @db.VarChar(60)
+  durationMinutes Int      @default(10) @map("duration_minutes")
+  recommendedAge  String   @default("12–17 Bulan") @map("recommended_age") @db.VarChar(80)
+  materials       String   @default("") @db.Text
+  stepsJson       Json     @default("[]") @map("steps_json")
+  parentGuidance  String   @default("") @map("parent_guidance") @db.Text
+  benefits        String   @default("") @db.Text
+  safetyWarning   String   @default("") @map("safety_warning") @db.Text
+  imageAsset      String   @default("") @map("image_asset") @db.VarChar(255)
+  weekNumber      Int      @default(1) @map("week_number")
+  dayNumber       Int      @default(1) @map("day_number")
+
+  category ActivityCategory @relation(fields: [categoryId], references: [id])
+  logs     ActivityLog[]
+
+  @@index([categoryId])
+  @@index([dayNumber])
+  @@map("activities")
+}
+
+model MealSchedule {
+  slotCode    String @id @map("slot_code") @db.VarChar(60)
+  labelId     String @map("label_id") @db.VarChar(80)
+  defaultTime String @map("default_time") @db.VarChar(16)
+
+  menus DailyMenu[]
+
+  @@map("meal_schedules")
+}
+
+model MonitoringItem {
+  id                  String  @id @db.VarChar(80)
+  frequency           String  @db.VarChar(40)
+  category            String  @db.VarChar(100)
+  questionText        String  @map("question_text") @db.Text
+  isMedicalAssessment Boolean @default(false) @map("is_medical_assessment")
+
+  logs MonitoringLog[]
+
+  @@map("monitoring_items")
+}
+
+// =============================================================================
+// Per-User Domain Data (Strictly isolated by user_id)
+// =============================================================================
+
+model ChildProfile {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  name            String    @db.VarChar(120)
+  dob             String    @default("-") @db.VarChar(40)
+  ageMonths       Int       @default(0) @map("age_months")
+  ageDays         Int       @default(0) @map("age_days")
+  gender          String    @default("-") @db.VarChar(40)
+  birthWeightKg   Decimal   @default(0) @map("birth_weight_kg") @db.Decimal(5, 2)
+  birthLengthCm   Decimal   @default(0) @map("birth_length_cm") @db.Decimal(5, 2)
+  birthHeadCircCm Decimal   @default(0) @map("birth_head_circ_cm") @db.Decimal(5, 2)
+  allergies       String    @default("-") @db.VarChar(255)
+  avatarFileId    String?   @map("avatar_file_id") @db.Uuid
+  avatarAsset     String    @default("assets/images/generated-1.png") @map("avatar_asset") @db.VarChar(255)
+  version         Int       @default(1)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  avatarFile         MediaFile?          @relation(fields: [avatarFileId], references: [id], onDelete: SetNull)
+  growthRecords      GrowthRecord[]
+  vaccinationRecords VaccinationRecord[]
+  milestoneLogs      MilestoneLog[]
+  monitoringLogs     MonitoringLog[]
+  activityLogs       ActivityLog[]
+  mealLogs           MealLog[]
+  scheduleLogs       ScheduleLog[]
+  journalEntries     JournalEntry[]
+  poopLogs           PoopLog[]
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("child_profiles")
+}
+
+model GrowthRecord {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  childId      String    @map("child_id") @db.Uuid
+  measuredDate String    @map("measured_date") @db.VarChar(40)
+  ageMonths    Int       @default(0) @map("age_months")
+  weightKg     Decimal   @map("weight_kg") @db.Decimal(5, 2)
+  heightCm     Decimal   @map("height_cm") @db.Decimal(5, 2)
+  headCircCm   Decimal   @map("head_circ_cm") @db.Decimal(5, 2)
+  notes        String    @default("") @db.Text
+  version      Int       @default(1)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([userId, childId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("growth_records")
+}
+
+model VaccinationRecord {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  childId        String    @map("child_id") @db.Uuid
+  vaccineId      String?   @map("vaccine_id") @db.VarChar(80)
+  vaccineName    String    @map("vaccine_name") @db.VarChar(160)
+  doseNumber     Int       @default(1) @map("dose_number")
+  recommendedAge String    @default("") @map("recommended_age") @db.VarChar(80)
+  status         String    @default("Selesai") @db.VarChar(40)
+  actualDate     String?   @map("actual_date") @db.VarChar(40)
+  location       String?   @db.VarChar(160)
+  provider       String?   @db.VarChar(160)
+  notes          String    @default("") @db.Text
+  version        Int       @default(1)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child   ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  vaccine Vaccination? @relation(fields: [vaccineId], references: [id], onDelete: SetNull)
+
+  @@index([userId, childId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("vaccination_records")
+}
+
+model MilestoneLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  childId      String   @map("child_id") @db.Uuid
+  milestoneId  String   @map("milestone_id") @db.VarChar(80)
+  achievedDate String   @map("achieved_date") @db.VarChar(40)
+  parentNote   String   @default("") @map("parent_note") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  milestone Milestone    @relation(fields: [milestoneId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, childId, milestoneId])
+  @@index([userId, updatedAt])
+  @@map("milestone_logs")
+}
+
+model MonitoringLog {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  childId          String   @map("child_id") @db.Uuid
+  monitoringItemId String   @map("monitoring_item_id") @db.VarChar(80)
+  checkedDate      String   @map("checked_date") @db.VarChar(40)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child          ChildProfile   @relation(fields: [childId], references: [id], onDelete: Cascade)
+  monitoringItem MonitoringItem @relation(fields: [monitoringItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, childId, monitoringItemId])
+  @@index([userId, updatedAt])
+  @@map("monitoring_logs")
+}
+
+model ActivityLog {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  childId     String    @map("child_id") @db.Uuid
+  activityId  String    @map("activity_id") @db.VarChar(80)
+  completedAt String    @map("completed_at") @db.VarChar(60)
+  notes       String    @default("") @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child    ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  activity Activity     @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([userId, childId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("activity_logs")
+}
+
+model DailyMenu {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  ageGroupCode    String    @default("ag_12_17") @map("age_group_code") @db.VarChar(40)
+  slotCode        String    @map("slot_code") @db.VarChar(60)
+  title           String    @db.VarChar(180)
+  texture         String    @default("") @db.VarChar(120)
+  portionGuide    String    @default("") @map("portion_guide") @db.VarChar(160)
+  ingredientsJson Json      @default("[]") @map("ingredients_json")
+  stepsJson       Json      @default("[]") @map("steps_json")
+  nutritionTags   String[]  @default([]) @map("nutrition_tags")
+  allergens       String    @default("-") @db.VarChar(255)
+  sourceRef       String    @default("Menu Keluarga") @map("source_ref") @db.VarChar(120)
+  imageFileId     String?   @map("image_file_id") @db.Uuid
+  imageUrl        String?   @map("image_url") @db.VarChar(500)
+  version         Int       @default(1)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mealSchedule MealSchedule @relation(fields: [slotCode], references: [slotCode])
+  imageFile    MediaFile?   @relation(fields: [imageFileId], references: [id], onDelete: SetNull)
+  mealLogs     MealLog[]
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("daily_menus")
+}
+
+model MealLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  childId      String   @map("child_id") @db.Uuid
+  dailyMenuId  String   @map("daily_menu_id") @db.Uuid
+  intakeStatus String   @map("intake_status") @db.VarChar(40)
+  recordedDate String   @map("recorded_date") @db.VarChar(40)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  dailyMenu DailyMenu    @relation(fields: [dailyMenuId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, childId, dailyMenuId, recordedDate])
+  @@index([userId, updatedAt])
+  @@map("meal_logs")
+}
+
+model ScheduleCategory {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  label     String    @db.VarChar(80)
+  isActive  Boolean   @default(true) @map("is_active")
+  version   Int       @default(1)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@map("schedule_categories")
+}
+
+model ScheduleMember {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  name      String    @db.VarChar(100)
+  isActive  Boolean   @default(true) @map("is_active")
+  version   Int       @default(1)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@map("schedule_members")
+}
+
+model DailySchedule {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  timePeriod String    @map("time_period") @db.VarChar(20)
+  timeLabel  String    @map("time_label") @db.VarChar(20)
+  title      String    @db.VarChar(180)
+  pic        String    @default("Ibu") @db.VarChar(100)
+  category   String    @default("Rutinitas") @db.VarChar(80)
+  isActive   Boolean   @default(true) @map("is_active")
+  version    Int       @default(1)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs ScheduleLog[]
+
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("daily_schedules")
+}
+
+model ScheduleLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  childId     String   @map("child_id") @db.Uuid
+  scheduleId  String   @map("schedule_id") @db.Uuid
+  memberName  String   @map("member_name") @db.VarChar(100)
+  logDate     DateTime @map("log_date") @db.Date
+  completedAt String   @map("completed_at") @db.VarChar(60)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child    ChildProfile  @relation(fields: [childId], references: [id], onDelete: Cascade)
+  schedule DailySchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, childId, scheduleId, memberName, logDate])
+  @@index([userId, childId, logDate])
+  @@index([userId, updatedAt])
+  @@map("schedule_logs")
+}
+
+model JournalTag {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  label     String    @db.VarChar(80)
+  isActive  Boolean   @default(true) @map("is_active")
+  version   Int       @default(1)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@map("journal_tags")
+}
+
+model JournalEntry {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  childId     String    @map("child_id") @db.Uuid
+  entryDate   String    @map("entry_date") @db.VarChar(40)
+  tag         String    @default("Momen Harian") @db.VarChar(80)
+  title       String    @db.VarChar(200)
+  content     String    @default("") @db.Text
+  photoFileId String?   @map("photo_file_id") @db.Uuid
+  imageAsset  String?   @map("image_asset") @db.VarChar(255)
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  photoFile MediaFile?   @relation(fields: [photoFileId], references: [id], onDelete: SetNull)
+
+  @@index([userId, childId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("journal_entries")
+}
+
+model PoopLog {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  childId     String    @map("child_id") @db.Uuid
+  loggedAt    DateTime  @map("logged_at")
+  consistency String    @default("Normal") @db.VarChar(40)
+  notes       String    @default("") @db.Text
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([userId, childId, loggedAt])
+  @@index([userId, deletedAt])
+  @@index([userId, updatedAt])
+  @@map("poop_logs")
+}

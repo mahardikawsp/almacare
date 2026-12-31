@@ -1,0 +1,134 @@
+name: Deploy to VPS (Docker + GHCR)
+
+on:
+  push:
+    branches:
+      - staging # Ganti ke main jika ingin auto-deploy dari branch main
+  workflow_dispatch: # Bisa dijalankan manual dari tab Actions
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+  build-and-push:
+    name: Build & Push Docker Images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Normalize Image Name (lowercase)
+        id: meta
+        run: |
+          LOWER_REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          echo "app_image=ghcr.io/${LOWER_REPO}:latest" >> "$GITHUB_OUTPUT"
+          echo "app_sha=ghcr.io/${LOWER_REPO}:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          echo "migrate_image=ghcr.io/${LOWER_REPO}-migrate:latest" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & Push API Image (runner)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: runner
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.app_image }}
+            ${{ steps.meta.outputs.app_sha }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+
+      - name: Build & Push Migrate Image (Prisma CLI)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: builder
+          push: true
+          tags: ${{ steps.meta.outputs.migrate_image }}
+          cache-from: type=gha,scope=migrate
+          cache-to: type=gha,scope=migrate,mode=max
+
+    outputs:
+      app_image: ${{ steps.meta.outputs.app_image }}
+      migrate_image: ${{ steps.meta.outputs.migrate_image }}
+
+  deploy:
+    needs: build-and-push
+    name: Deploy to VPS via SSH
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout docker-compose.yml
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docker-compose.yml
+
+      - name: Copy docker-compose.yml to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          source: "docker-compose.yml"
+          target: ${{ secrets.TARGET_DIR }}
+
+      - name: Pull Images, Migrate DB & Restart API
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_IMAGE: ${{ needs.build-and-push.outputs.app_image }}
+          MIGRATE_IMAGE: ${{ needs.build-and-push.outputs.migrate_image }}
+          TARGET_DIR: ${{ secrets.TARGET_DIR }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          envs: GHCR_USER,GHCR_TOKEN,APP_IMAGE,MIGRATE_IMAGE,TARGET_DIR
+          script: |
+            set -e
+            cd "$TARGET_DIR"
+
+            echo "=== Login ke GHCR ==="
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+
+            echo "=== Pastikan database & Redis aktif ==="
+            APP_IMAGE="$APP_IMAGE" MIGRATE_IMAGE="$MIGRATE_IMAGE" docker compose up -d db redis
+
+            echo "=== Pull image terbaru ==="
+            APP_IMAGE="$APP_IMAGE" MIGRATE_IMAGE="$MIGRATE_IMAGE" docker compose pull api
+            APP_IMAGE="$APP_IMAGE" MIGRATE_IMAGE="$MIGRATE_IMAGE" docker compose --profile tools pull migrate
+
+            echo "=== Jalankan Prisma migrate deploy ==="
+            APP_IMAGE="$APP_IMAGE" MIGRATE_IMAGE="$MIGRATE_IMAGE" docker compose --profile tools run --rm migrate
+
+            echo "=== Restart API (max total RAM 580MB) ==="
+            APP_IMAGE="$APP_IMAGE" MIGRATE_IMAGE="$MIGRATE_IMAGE" docker compose up -d --remove-orphans api
+
+            echo "=== Bersihkan image lama & logout GHCR ==="
+            docker image prune -f
+            docker logout ghcr.io
+
+            echo "=== Status & Pemakaian RAM ==="
+            docker compose ps
+            docker stats --no-stream alma-care-api alma-care-db alma-care-redis

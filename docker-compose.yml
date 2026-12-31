@@ -1,0 +1,204 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: alma-care-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-alma_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-alma_care}
+      TZ: Asia/Jakarta
+    # Tuned PostgreSQL settings to fit comfortably inside 160MB container RAM
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=32MB"
+      - "-c"
+      - "effective_cache_size=96MB"
+      - "-c"
+      - "work_mem=2MB"
+      - "-c"
+      - "maintenance_work_mem=16MB"
+      - "-c"
+      - "wal_buffers=2MB"
+      - "-c"
+      - "min_wal_size=32MB"
+      - "-c"
+      - "max_wal_size=128MB"
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+      - "-c"
+      - "random_page_cost=1.1"
+      - "-c"
+      - "max_connections=25"
+      - "-c"
+      - "huge_pages=off"
+      - "-c"
+      - "dynamic_shared_memory_type=posix"
+    volumes:
+      - alma_postgres_data:/var/lib/postgresql/data
+    # Do NOT expose 5432 publicly on the VPS (only internal Docker network)
+    networks:
+      - alma_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-alma_user} -d ${POSTGRES_DB:-alma_care}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 160m
+    memswap_limit: 256m
+    mem_reservation: 64m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: alma-care-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+      TZ: Asia/Jakarta
+    # Cache/lock/throttle role: LRU eviction, strict memory cap, password required
+    command:
+      - "sh"
+      - "-c"
+      - "exec redis-server --requirepass \"$REDIS_PASSWORD\" --maxmemory 64mb --maxmemory-policy allkeys-lru --save '' --appendonly no"
+    networks:
+      - alma_net
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    mem_limit: 80m
+    memswap_limit: 128m
+    mem_reservation: 32m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    image: ${APP_IMAGE:-ghcr.io/mahardikawsp/alma-care-api:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    container_name: alma-care-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: "0.0.0.0"
+      TZ: Asia/Jakarta
+      NODE_OPTIONS: "--max-old-space-size=220"
+
+      DATABASE_URL: postgresql://${POSTGRES_USER:-alma_user}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-alma_care}?schema=public&connection_limit=10
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-30}
+      MEDIA_SIGNING_SECRET: ${MEDIA_SIGNING_SECRET:?Set MEDIA_SIGNING_SECRET in .env}
+      MAX_ACTIVE_SESSIONS: ${MAX_ACTIVE_SESSIONS:-5}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+
+      # Google Drive API v3 (zero disk storage - photos streamed directly to Drive)
+      GOOGLE_DRIVE_AUTH_MODE: ${GOOGLE_DRIVE_AUTH_MODE:-oauth2}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-}
+      GOOGLE_DRIVE_FOLDER_ID: ${GOOGLE_DRIVE_FOLDER_ID:-}
+      GOOGLE_SERVICE_ACCOUNT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_EMAIL:-}
+      GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: ${GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY:-}
+      MEDIA_MAX_UPLOAD_BYTES: ${MEDIA_MAX_UPLOAD_BYTES:-5242880}
+
+      # WhatsApp OTP Sender (reminder-bot internal HTTP API)
+      OTP_SENDER_MODE: ${OTP_SENDER_MODE:-log}
+      WA_BOT_URL: ${WA_BOT_URL:-}
+      WA_BOT_API_KEY: ${WA_BOT_API_KEY:-}
+      OTP_TTL_SECONDS: ${OTP_TTL_SECONDS:-300}
+      OTP_COOLDOWN_SECONDS: ${OTP_COOLDOWN_SECONDS:-60}
+      OTP_MAX_ATTEMPTS: ${OTP_MAX_ATTEMPTS:-3}
+    # No disk upload volume: photos are stored exclusively in Google Drive
+    networks:
+      - alma_net
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/v1/health/ready > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+
+      # Subdomain API
+      - "traefik.http.routers.alma-care-api.rule=Host(`${APP_DOMAIN:-alma-api.mahardikaws.net}`)"
+
+      # HTTPS
+      - "traefik.http.routers.alma-care-api.entrypoints=websecure"
+      - "traefik.http.routers.alma-care-api.tls=true"
+      - "traefik.http.routers.alma-care-api.tls.certresolver=letsencrypt"
+
+      # Backend service (NestJS port)
+      - "traefik.http.services.alma-care-api.loadbalancer.server.port=3000"
+
+      # Security headers
+      - "traefik.http.middlewares.alma-care-security.headers.contenttypenosniff=true"
+      - "traefik.http.middlewares.alma-care-security.headers.framedeny=true"
+      - "traefik.http.middlewares.alma-care-security.headers.referrerpolicy=strict-origin-when-cross-origin"
+
+      - "traefik.http.routers.alma-care-api.middlewares=alma-care-security"
+    # Hard limit: 160m (db) + 80m (redis) + 340m (api) = 580m total max RAM
+    mem_limit: 340m
+    memswap_limit: 512m
+    mem_reservation: 128m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # One-off helper container for Prisma migrations & seeding (never runs permanently)
+  # Usage:
+  #   docker compose --profile tools run --rm migrate
+  #   docker compose --profile tools run --rm migrate pnpm prisma:seed
+  migrate:
+    profiles: ["tools"]
+    image: ${MIGRATE_IMAGE:-ghcr.io/mahardikawsp/alma-care-api-migrate:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    container_name: alma-care-migrate
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-alma_user}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-alma_care}?schema=public
+    command: ["sh", "-c", "pnpm exec prisma migrate deploy"]
+    networks:
+      - alma_net
+    mem_limit: 340m
+
+volumes:
+  alma_postgres_data:
+
+networks:
+  alma_net:
+    driver: bridge
+  proxy:
+    external: true

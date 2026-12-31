@@ -1,0 +1,1101 @@
+{
+  "mealSchedules": [
+    {
+      "slotCode": "sarapan",
+      "labelId": "Sarapan",
+      "defaultTime": "7:00"
+    },
+    {
+      "slotCode": "selingan_pagi",
+      "labelId": "Selingan Pagi",
+      "defaultTime": "10:00"
+    },
+    {
+      "slotCode": "makan_siang",
+      "labelId": "Makan Siang",
+      "defaultTime": "12:30"
+    },
+    {
+      "slotCode": "selingan_sore",
+      "labelId": "Selingan Sore",
+      "defaultTime": "15:30"
+    },
+    {
+      "slotCode": "makan_malam",
+      "labelId": "Makan Malam",
+      "defaultTime": "18:00"
+    }
+  ],
+  "activityCategories": [
+    {
+      "id": "cat_lang",
+      "nameId": "Bahasa & Komunikasi"
+    },
+    {
+      "id": "cat_gross",
+      "nameId": "Motorik Kasar"
+    },
+    {
+      "id": "cat_fine",
+      "nameId": "Motorik Halus"
+    },
+    {
+      "id": "cat_cog",
+      "nameId": "Kognitif"
+    },
+    {
+      "id": "cat_sens",
+      "nameId": "Eksplorasi Sensorik"
+    },
+    {
+      "id": "cat_soc",
+      "nameId": "Sosial & Emosional"
+    },
+    {
+      "id": "cat_ind",
+      "nameId": "Kemandirian"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms_15_mk1",
+      "category": "Motorik Kasar",
+      "title": "Berjalan sendiri tanpa berpegangan",
+      "description": "Anak mampu berjalan mandiri beberapa langkah hingga melintasi ruangan",
+      "expectedAgeMin": 12,
+      "expectedAgeMax": 16,
+      "observationGuide": "Amati anak berjalan di permukaan datar tanpa berpegangan furnitur",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_mk2",
+      "category": "Motorik Kasar",
+      "title": "Berdiri dari posisi jongkok",
+      "description": "Anak mampu membungkuk mengambil mainan lalu berdiri kembali tanpa jatuh",
+      "expectedAgeMin": 13,
+      "expectedAgeMax": 18,
+      "observationGuide": "Letakkan mainan di lantai dan minta anak mengambilnya",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_mh1",
+      "category": "Motorik Halus",
+      "title": "Menyusun 2–3 balok ke atas",
+      "description": "Anak dapat menumpuk minimal 2 balok mainan secara seimbang",
+      "expectedAgeMin": 14,
+      "expectedAgeMax": 18,
+      "observationGuide": "Berikan 3 balok kayu/plastik dan contohkan cara menumpuknya",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_mh2",
+      "category": "Motorik Halus",
+      "title": "Mencoret-coret spontan dengan krayon",
+      "description": "Anak memegang krayon/pensil besar dan membuat garis acak di kertas",
+      "expectedAgeMin": 13,
+      "expectedAgeMax": 18,
+      "observationGuide": "Sediakan kertas kosong dan krayon ukuran jumbo yang aman",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_bh1",
+      "category": "Bahasa dan Bicara",
+      "title": "Mengucapkan 3–6 kata bermakna",
+      "description": "Selain 'mama'/'papa', anak mulai mengucapkan kata bermakna seperti 'minum', 'bola', 'mam'",
+      "expectedAgeMin": 12,
+      "expectedAgeMax": 18,
+      "observationGuide": "Catat kata-kata konsisten yang diucapkan anak saat menunjuk benda",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_bh2",
+      "category": "Bahasa dan Bicara",
+      "title": "Menunjuk benda yang diinginkan",
+      "description": "Anak menunjuk dengan jari telunjuk untuk meminta sesuatu atau menarik perhatian",
+      "expectedAgeMin": 12,
+      "expectedAgeMax": 16,
+      "observationGuide": "Perhatikan apakah anak menunjuk sambil menatap orang tua",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_kg1",
+      "category": "Kognitif",
+      "title": "Mengerti perintah sederhana",
+      "description": "Anak memahami instruksi 1 langkah tanpa isyarat tangan seperti 'ambil bola'",
+      "expectedAgeMin": 12,
+      "expectedAgeMax": 18,
+      "observationGuide": "Berikan perintah singkat dengan suara tenang tanpa menunjuk objek",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_se1",
+      "category": "Sosial dan Emosional",
+      "title": "Meniru aktivitas orang dewasa",
+      "description": "Anak meniru menyapu, menyuapi boneka, atau menempelkan telepon ke telinga",
+      "expectedAgeMin": 13,
+      "expectedAgeMax": 18,
+      "observationGuide": "Amati saat bermain pura-pura bersama orang tua atau boneka",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    },
+    {
+      "id": "ms_15_km1",
+      "category": "Kemandirian",
+      "title": "Minum dari cangkir dengan sedikit bantuan",
+      "description": "Anak memegang cangkir dengan dua tangan dan mencoba minum sendiri",
+      "expectedAgeMin": 12,
+      "expectedAgeMax": 18,
+      "observationGuide": "Gunakan cangkir kecil ringan berisi sedikit air",
+      "sourceRef": "Buku KIA / Kemenkes RI"
+    }
+  ],
+  "vaccinations": [
+    {
+      "id": "vac_hb0",
+      "vaccineName": "Hepatitis B (HB-0)",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "Saat Lahir (< 24 jam)",
+      "description": "Mencegah penularan Hepatitis B sejak lahir"
+    },
+    {
+      "id": "vac_bcg",
+      "vaccineName": "BCG",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "0–1 Bulan",
+      "description": "Mencegah tuberkulosis berat pada bayi"
+    },
+    {
+      "id": "vac_polio1",
+      "vaccineName": "OPV Polio 1",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "1 Bulan",
+      "description": "Mencegah penyakit polio"
+    },
+    {
+      "id": "vac_dpt1",
+      "vaccineName": "DPT-HB-Hib 1",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "2 Bulan",
+      "description": "Melindungi dari Difteri, Pertusis, Tetanus, Hepatitis B, Hib"
+    },
+    {
+      "id": "vac_pcv1",
+      "vaccineName": "PCV 1",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "2 Bulan",
+      "description": "Mencegah infeksi pneumokokus (pneumonia/meningitis)"
+    },
+    {
+      "id": "vac_mr1",
+      "vaccineName": "Campak-Rubella (MR) 1",
+      "doseNumber": 1,
+      "recommendedAgeLabel": "9 Bulan",
+      "description": "Mencegah campak dan rubella"
+    },
+    {
+      "id": "vac_pcv3",
+      "vaccineName": "PCV 3 (Booster)",
+      "doseNumber": 3,
+      "recommendedAgeLabel": "12 Bulan",
+      "description": "Dosis lanjutan vaksin pneumokokus"
+    },
+    {
+      "id": "vac_dpt4",
+      "vaccineName": "DPT-HB-Hib 4 (Booster)",
+      "doseNumber": 4,
+      "recommendedAgeLabel": "18 Bulan",
+      "description": "Dosis lanjutan DPT-HB-Hib pada usia batita"
+    },
+    {
+      "id": "vac_mr2",
+      "vaccineName": "Campak-Rubella (MR) 2",
+      "doseNumber": 2,
+      "recommendedAgeLabel": "18 Bulan",
+      "description": "Dosis lanjutan Campak-Rubella"
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_d01",
+      "categoryId": "cat_lang",
+      "title": "Hari 1 — Membaca buku bergambar",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Buku bergambar hewan (board book / buku kain)",
+      "stepsJson": [
+        "Ibu menunjukkan gambar hewan di buku",
+        "Sebutkan: Ini kucing. Meong!",
+        "Ayah mengajak anak menunjuk gambar"
+      ],
+      "parentGuidance": "Gunakan intonasi hangat dan beri jeda agar anak merespons.",
+      "benefits": "Anak lebih sering mendengar, memahami, dan mencoba kata baru.",
+      "safetyWarning": "Pastikan sudut buku tumpul dan aman.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 1,
+      "dayNumber": 1
+    },
+    {
+      "id": "act_d02",
+      "categoryId": "cat_lang",
+      "title": "Hari 2 — Mengenal suara binatang",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Boneka atau gambar sapi, kucing, dan bebek",
+      "stepsJson": [
+        "Ayah menirukan suara sapi, kucing, dan bebek",
+        "Tunjukkan gambar atau mainan hewannya",
+        "Ajak anak menirukan bunyi tersebut"
+      ],
+      "parentGuidance": "Beri pujian antusias setiap anak mencoba bersuara.",
+      "benefits": "Melatih artikulasi dan asosiasi bunyi.",
+      "safetyWarning": "Pastikan mainan tidak memiliki bagian kecil yang mudah lepas.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 1,
+      "dayNumber": 2
+    },
+    {
+      "id": "act_d03",
+      "categoryId": "cat_lang",
+      "title": "Hari 3 — Mengenal benda rumah",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola, sendok, gelas plastik, dan sepatu",
+      "stepsJson": [
+        "Tunjukkan bola, sendok, gelas, dan sepatu",
+        "Sebutkan namanya berulang secara alami",
+        "Minta anak menunjuk atau memegang bendanya"
+      ],
+      "parentGuidance": "Sebutkan nama benda saat aktivitas sehari-hari.",
+      "benefits": "Memperkaya kosakata fungsional sehari-hari.",
+      "safetyWarning": "Gunakan gelas plastik aman dan jauhkan benda tajam.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 1,
+      "dayNumber": 3
+    },
+    {
+      "id": "act_d04",
+      "categoryId": "cat_lang",
+      "title": "Hari 4 — Bernyanyi dan bertepuk tangan",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Tanpa alat khusus",
+      "stepsJson": [
+        "Nyanyikan lagu Balonku dan Kepala Pundak Lutut Kaki",
+        "Ajak anak bertepuk tangan mengikuti irama",
+        "Sentuh kepala, pundak, lutut, dan kaki sambil bernyanyi"
+      ],
+      "parentGuidance": "Bernyanyi dengan tempo pelan agar anak mudah mengikuti.",
+      "benefits": "Melatih ritme, bahasa, dan koordinasi tubuh.",
+      "safetyWarning": "Pastikan area bermain bebas benda licin.",
+      "imageAsset": "assets/images/generated.png",
+      "weekNumber": 1,
+      "dayNumber": 4
+    },
+    {
+      "id": "act_d05",
+      "categoryId": "cat_lang",
+      "title": "Hari 5 — Cilukba dan meniru ekspresi",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Cermin aman atau interaksi tatap muka",
+      "stepsJson": [
+        "Ibu membuat ekspresi senang, sedih, dan terkejut",
+        "Mainkan cilukba dengan tangan atau kain tipis",
+        "Ajak anak menirukan ekspresi wajah"
+      ],
+      "parentGuidance": "Jaga kontak mata dengan senyuman hangat.",
+      "benefits": "Melatih komunikasi non-verbal dan ekspresi emosi.",
+      "safetyWarning": "Jangan menutup wajah anak terlalu lama dengan kain.",
+      "imageAsset": "assets/images/generated-1.png",
+      "weekNumber": 1,
+      "dayNumber": 5
+    },
+    {
+      "id": "act_d06",
+      "categoryId": "cat_lang",
+      "title": "Hari 6 — Mengenal anggota keluarga",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Foto ayah, ibu, dan anggota keluarga",
+      "stepsJson": [
+        "Tunjukkan foto ayah, ibu, dan keluarga",
+        "Sebutkan nama dan panggilan mereka",
+        "Ajak anak menunjuk wajah di foto"
+      ],
+      "parentGuidance": "Gunakan foto berukuran besar dan jelas.",
+      "benefits": "Mengenalkan identitas keluarga dan mempererat bonding.",
+      "safetyWarning": "Gunakan album atau foto laminasi agar tidak sobek/tergigit.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 1,
+      "dayNumber": 6
+    },
+    {
+      "id": "act_d07",
+      "categoryId": "cat_lang",
+      "title": "Hari 7 — Hari pengulangan",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Buku atau mainan favorit Minggu 1",
+      "stepsJson": [
+        "Ulangi permainan favorit selama seminggu",
+        "Beri kesempatan anak memilih buku/lagu",
+        "Amati kata atau suara baru yang muncul"
+      ],
+      "parentGuidance": "Catat kata atau bunyi baru yang muncul di catatan.",
+      "benefits": "Memperkuat memori kata dan rasa percaya diri berbicara.",
+      "safetyWarning": "Tetap awasi anak saat memegang benda atau buku.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 1,
+      "dayNumber": 7
+    },
+    {
+      "id": "act_d08",
+      "categoryId": "cat_gross",
+      "title": "Hari 8 — Menggelindingkan bola",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola karet lembut ukuran sedang",
+      "stepsJson": [
+        "Ayah duduk berhadapan dengan anak di lantai",
+        "Gelindingkan bola perlahan ke arah anak",
+        "Ajak anak mendorong atau menggelindingkan kembali"
+      ],
+      "parentGuidance": "Mulai dari jarak dekat lalu perlebar bertahap.",
+      "benefits": "Memperkuat koordinasi mata-tangan dan keseimbangan duduk/berdiri.",
+      "safetyWarning": "Pastikan lantai tidak licin.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 2,
+      "dayNumber": 8
+    },
+    {
+      "id": "act_d09",
+      "categoryId": "cat_gross",
+      "title": "Hari 9 — Rintangan bantal",
+      "difficulty": "Sedang",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bantal sofa rendah dan stabil, matras",
+      "stepsJson": [
+        "Buat jalur sederhana di lantai dengan bantal rendah dan stabil",
+        "Bimbing anak melangkahi atau merangkak melewati bantal",
+        "Dampingi anak di sisinya"
+      ],
+      "parentGuidance": "Jangan memaksa; beri pegangan tangan bila anak ragu.",
+      "benefits": "Melatih keseimbangan dan kekuatan otot kaki.",
+      "safetyWarning": "Jauhkan jalur bantal dari sudut meja atau benda keras.",
+      "imageAsset": "assets/images/generated.png",
+      "weekNumber": 2,
+      "dayNumber": 9
+    },
+    {
+      "id": "act_d10",
+      "categoryId": "cat_gross",
+      "title": "Hari 10 — Menari bersama",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Musik anak ceria",
+      "stepsJson": [
+        "Putar lagu ceria",
+        "Ibu mengajak anak bergoyang, bertepuk tangan, dan mengangkat tangan",
+        "Ikuti gerakan bebas anak"
+      ],
+      "parentGuidance": "Berikan ruang gerak yang cukup dan aman.",
+      "benefits": "Meningkatkan koordinasi gerak dan rasa gembira.",
+      "safetyWarning": "Pastikan lantai bebas mainan berserakan agar tidak terpeleset.",
+      "imageAsset": "assets/images/generated-1.png",
+      "weekNumber": 2,
+      "dayNumber": 10
+    },
+    {
+      "id": "act_d11",
+      "categoryId": "cat_gross",
+      "title": "Hari 11 — Mendorong mainan",
+      "difficulty": "Sedang",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Mainan dorong (push walker) stabil",
+      "stepsJson": [
+        "Siapkan mainan dorong yang stabil dan sesuai usia",
+        "Ajak anak mendorong mainan melintasi ruangan",
+        "Dampingi di dekat anak"
+      ],
+      "parentGuidance": "Pastikan roda mainan tidak terlalu licin.",
+      "benefits": "Melatih kestabilan berjalan dan kekuatan otot.",
+      "safetyWarning": "Awasi di dekat tangga atau ambang pintu.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 2,
+      "dayNumber": 11
+    },
+    {
+      "id": "act_d12",
+      "categoryId": "cat_gross",
+      "title": "Hari 12 — Lempar bola ke keranjang",
+      "difficulty": "Sedang",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola kain besar dan keranjang terbuka",
+      "stepsJson": [
+        "Letakkan keranjang terbuka di depan anak",
+        "Berikan bola kain besar",
+        "Ajak anak melempar atau memasukkan bola ke keranjang"
+      ],
+      "parentGuidance": "Rayakan setiap lemparan meski belum masuk.",
+      "benefits": "Melatih koordinasi lengan, mata, dan kontrol gerak.",
+      "safetyWarning": "Gunakan bola kain ringan agar aman jika terkena wajah.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 2,
+      "dayNumber": 12
+    },
+    {
+      "id": "act_d13",
+      "categoryId": "cat_gross",
+      "title": "Hari 13 — Jalan-jalan eksplorasi",
+      "difficulty": "Mudah",
+      "durationMinutes": 20,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Sepatu nyaman anak",
+      "stepsJson": [
+        "Ajak anak berjalan di halaman atau taman",
+        "Kenalkan daun, pohon, dan bunga secara langsung",
+        "Biarkan anak melangkah dengan ritmenya"
+      ],
+      "parentGuidance": "Pegang tangan anak saat melewati permukaan tidak rata.",
+      "benefits": "Melatih daya tahan berjalan dan pengenalan alam.",
+      "safetyWarning": "Awasi agar anak tidak memasukkan daun/kerikil ke mulut.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 2,
+      "dayNumber": 13
+    },
+    {
+      "id": "act_d14",
+      "categoryId": "cat_gross",
+      "title": "Hari 14 — Meniru gerakan",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Tanpa alat khusus",
+      "stepsJson": [
+        "Ayah dan ibu bergantian mengajak anak bertepuk tangan",
+        "Ajak anak jongkok lalu berdiri kembali",
+        "Lakukan berulang seperti permainan"
+      ],
+      "parentGuidance": "Jadikan suasana ceria dengan pujian.",
+      "benefits": "Memperkuat otot tungkai dan kontrol keseimbangan.",
+      "safetyWarning": "Lakukan di atas karpet atau matras empuk.",
+      "imageAsset": "assets/images/generated.png",
+      "weekNumber": 2,
+      "dayNumber": 14
+    },
+    {
+      "id": "act_d15",
+      "categoryId": "cat_fine",
+      "title": "Hari 15 — Menyusun balok",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Balok kayu/plastik besar (minimal 4x4 cm)",
+      "stepsJson": [
+        "Ajak anak menyusun 2–3 balok ke atas",
+        "Biarkan anak merobohkan menara baloknya",
+        "Ulangi dan hitung bersama"
+      ],
+      "parentGuidance": "Tumpuk perlahan agar anak mengamati keseimbangan.",
+      "benefits": "Melatih motorik halus, koordinasi mata-tangan, dan sebab-akibat.",
+      "safetyWarning": "Pastikan balok berukuran besar agar tidak tertelan.",
+      "imageAsset": "assets/images/generated-1.png",
+      "weekNumber": 3,
+      "dayNumber": 15
+    },
+    {
+      "id": "act_d16",
+      "categoryId": "cat_cog",
+      "title": "Hari 16 — Masukkan dan keluarkan",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola besar dan kotak/wadah terbuka",
+      "stepsJson": [
+        "Masukkan bola besar ke dalam kotak",
+        "Ajak anak mengeluarkan bola satu per satu",
+        "Minta anak memasukkan kembali"
+      ],
+      "parentGuidance": "Beri nama warna atau ukuran bola saat bermain.",
+      "benefits": "Melatih pemahaman ruang (dalam-luar) dan ketangkasan.",
+      "safetyWarning": "Gunakan bola besar yang tidak muat di mulut anak.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 3,
+      "dayNumber": 16
+    },
+    {
+      "id": "act_d17",
+      "categoryId": "cat_sens",
+      "title": "Hari 17 — Bermain air",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Wadah dangkal, sedikit air, gelas plastik",
+      "stepsJson": [
+        "Tuangkan sedikit air ke wadah dangkal",
+        "Ajak anak memindahkan air dengan gelas plastik",
+        "Biarkan anak merasakan cipratan air"
+      ],
+      "parentGuidance": "Selalu dalam jangkauan tangan orang dewasa.",
+      "benefits": "Menstimulasi sensorik peraba dan koordinasi menuang.",
+      "safetyWarning": "PERINGATAN: Risiko tenggelam walau air dangkal, wajib pengawasan penuh orang dewasa.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 3,
+      "dayNumber": 17
+    },
+    {
+      "id": "act_d18",
+      "categoryId": "cat_cog",
+      "title": "Hari 18 — Mengenal bentuk",
+      "difficulty": "Sedang",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Shape sorter berukuran aman",
+      "stepsJson": [
+        "Gunakan shape sorter berukuran aman untuk anak",
+        "Kenalkan bentuk bulat dan kotak terlebih dahulu",
+        "Bantu anak mencocokkan bentuk ke lubangnya"
+      ],
+      "parentGuidance": "Mulai dari 1–2 bentuk agar anak tidak frustrasi.",
+      "benefits": "Melatih pemecahan masalah dan pengenalan bentuk.",
+      "safetyWarning": "Pastikan kepingan bentuk cukup besar dan bebas ujung tajam.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 3,
+      "dayNumber": 18
+    },
+    {
+      "id": "act_d19",
+      "categoryId": "cat_sens",
+      "title": "Hari 19 — Mengenal tekstur",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Kain katun, handuk, dan spons besar",
+      "stepsJson": [
+        "Siapkan kain katun, handuk, dan spons besar",
+        "Ajak anak meraba masing-masing tekstur",
+        "Sebutkan kata lembut, kasar, atau empuk"
+      ],
+      "parentGuidance": "Usapkan perlahan ke telapak tangan atau kaki anak.",
+      "benefits": "Menstimulasi kepekaan indra peraba dan kosakata sensorik.",
+      "safetyWarning": "Pastikan spons utuh dan tidak mudah sobek tergigit.",
+      "imageAsset": "assets/images/generated.png",
+      "weekNumber": 3,
+      "dayNumber": 19
+    },
+    {
+      "id": "act_d20",
+      "categoryId": "cat_cog",
+      "title": "Hari 20 — Mengelompokkan benda",
+      "difficulty": "Sedang",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola, balok, keranjang, dan kotak berbeda",
+      "stepsJson": [
+        "Siapkan keranjang untuk bola dan kotak untuk balok",
+        "Ajak anak memasukkan bola ke keranjang",
+        "Ajak anak memasukkan balok ke kotak berbeda"
+      ],
+      "parentGuidance": "Beri contoh 1–2 kali sebelum anak mencoba.",
+      "benefits": "Melatih logika pengelompokan dan konsentrasi.",
+      "safetyWarning": "Gunakan benda berukuran besar dan aman.",
+      "imageAsset": "assets/images/generated-1.png",
+      "weekNumber": 3,
+      "dayNumber": 20
+    },
+    {
+      "id": "act_d21",
+      "categoryId": "cat_cog",
+      "title": "Hari 21 — Eksplorasi bebas",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Beberapa mainan aman pilihan anak",
+      "stepsJson": [
+        "Letakkan beberapa mainan aman di karpet",
+        "Biarkan anak memilih sendiri mainannya",
+        "Amati cara anak mengeksplorasi tanpa diarahkan"
+      ],
+      "parentGuidance": "Dampingi dengan tenang dan hargai kreativitas anak.",
+      "benefits": "Membangun rasa ingin tahu dan kemandirian berpikir.",
+      "safetyWarning": "Pastikan semua mainan di area bermain aman untuk usia anak.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 3,
+      "dayNumber": 21
+    },
+    {
+      "id": "act_d22",
+      "categoryId": "cat_soc",
+      "title": "Hari 22 — Menyuapi boneka",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Boneka kain lembut dan sendok mainan",
+      "stepsJson": [
+        "Berikan boneka dan sendok mainan",
+        "Ajak anak bermain pura-pura menyuapi boneka",
+        "Ucapkan kata seperti mam atau enak"
+      ],
+      "parentGuidance": "Tunjukkan ekspresi senang saat boneka disuapi.",
+      "benefits": "Membangun empati, imajinasi, dan kemampuan meniru.",
+      "safetyWarning": "Pastikan boneka tidak memiliki kancing mata yang mudah lepas.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 4,
+      "dayNumber": 22
+    },
+    {
+      "id": "act_d23",
+      "categoryId": "cat_ind",
+      "title": "Hari 23 — Membantu merapikan pakaian",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Pakaian bersih berukuran besar dan keranjang",
+      "stepsJson": [
+        "Siapkan pakaian bersih berukuran besar",
+        "Ajak anak memasukkannya ke keranjang",
+        "Berikan pujian saat selesai"
+      ],
+      "parentGuidance": "Libatkan anak dengan nada bermain, bukan paksaan.",
+      "benefits": "Melatih kemandirian dan tanggung jawab sehari-hari.",
+      "safetyWarning": "Pastikan tidak ada peniti atau aksesori kecil pada pakaian.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 4,
+      "dayNumber": 23
+    },
+    {
+      "id": "act_d24",
+      "categoryId": "cat_soc",
+      "title": "Hari 24 — Bermain memberi dan menerima",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Bola atau mainan favorit anak",
+      "stepsJson": [
+        "Katakan: Kasih ibu bolanya",
+        "Saat anak memberi, ucapkan: Terima kasih",
+        "Kembalikan mainan dengan senyum"
+      ],
+      "parentGuidance": "Jangan memaksa anak memberikan benda jika belum siap.",
+      "benefits": "Melatih interaksi dua arah dan sopan santun dasar.",
+      "safetyWarning": "Gunakan mainan lembut dan aman.",
+      "imageAsset": "assets/images/generated.png",
+      "weekNumber": 4,
+      "dayNumber": 24
+    },
+    {
+      "id": "act_d25",
+      "categoryId": "cat_soc",
+      "title": "Hari 25 — Mengenal emosi",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Interaksi wajah atau kartu ekspresi",
+      "stepsJson": [
+        "Gunakan ekspresi wajah untuk mengenalkan senang, sedih, dan marah",
+        "Sebutkan nama perasaannya dengan jelas",
+        "Ajak anak meniru atau menunjuk ekspresi"
+      ],
+      "parentGuidance": "Validasi perasaan anak dengan tenang setiap hari.",
+      "benefits": "Membantu anak mengenali dan mengekspresikan emosi.",
+      "safetyWarning": "Lakukan dengan ekspresi ramah agar anak nyaman.",
+      "imageAsset": "assets/images/generated-1.png",
+      "weekNumber": 4,
+      "dayNumber": 25
+    },
+    {
+      "id": "act_d26",
+      "categoryId": "cat_ind",
+      "title": "Hari 26 — Merapikan mainan",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Mainan besar dan kotak penyimpanan",
+      "stepsJson": [
+        "Nyanyikan lagu beres-beres bersama",
+        "Ajak anak memasukkan mainan besar ke dalam kotak",
+        "Rayakan saat kotak sudah rapi"
+      ],
+      "parentGuidance": "Beri contoh memasukkan mainan bersama-sama.",
+      "benefits": "Menumbuhkan kebiasaan rapi dan kemandirian.",
+      "safetyWarning": "Pastikan kotak mainan tidak memiliki tutup berat yang bisa menjepit jari.",
+      "imageAsset": "assets/images/generated-4.png",
+      "weekNumber": 4,
+      "dayNumber": 26
+    },
+    {
+      "id": "act_d27",
+      "categoryId": "cat_soc",
+      "title": "Hari 27 — Bermain telepon",
+      "difficulty": "Mudah",
+      "durationMinutes": 10,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Telepon mainan atau balok sebagai telepon",
+      "stepsJson": [
+        "Gunakan telepon mainan",
+        "Ajak anak berpura-pura menelepon ayah atau ibu",
+        "Ucapkan Halo dan Dadah bergantian"
+      ],
+      "parentGuidance": "Respons celotehan anak seolah sedang bercakap-cakap.",
+      "benefits": "Melatih giliran berbicara (turn-taking) dan imajinasi sosial.",
+      "safetyWarning": "Pastikan telepon mainan tidak memiliki antena tajam atau baterai lepas.",
+      "imageAsset": "assets/images/generated-2.png",
+      "weekNumber": 4,
+      "dayNumber": 27
+    },
+    {
+      "id": "act_d28",
+      "categoryId": "cat_soc",
+      "title": "Hari 28 — Membaca bersama keluarga",
+      "difficulty": "Mudah",
+      "durationMinutes": 15,
+      "recommendedAge": "12–17 Bulan",
+      "materials": "Buku cerita kesukaan anak",
+      "stepsJson": [
+        "Ibu dan ayah bergantian membacakan buku kesukaan anak",
+        "Peluk anak dengan nyaman saat membaca",
+        "Ajak anak menunjuk gambar favoritnya"
+      ],
+      "parentGuidance": "Jadikan momen membaca rutin sebelum tidur.",
+      "benefits": "Mempererat bonding keluarga dan kecintaan pada buku.",
+      "safetyWarning": "Gunakan buku aman dengan sudut tumpul.",
+      "imageAsset": "assets/images/generated-3.png",
+      "weekNumber": 4,
+      "dayNumber": 28
+    }
+  ],
+  "monitoringItems": [
+    {
+      "id": "mon_d1",
+      "frequency": "Harian",
+      "category": "Gaya Hidup",
+      "questionText": "Apakah anak tidur cukup sesuai usianya (11–14 jam termasuk tidur siang)?",
+      "isMedicalAssessment": false
+    },
+    {
+      "id": "mon_d2",
+      "frequency": "Harian",
+      "category": "Gaya Hidup",
+      "questionText": "Apakah anak makan teratur dengan gizi seimbang (3x makan utama, 2x selingan)?",
+      "isMedicalAssessment": false
+    },
+    {
+      "id": "mon_d3",
+      "frequency": "Harian",
+      "category": "Gaya Hidup",
+      "questionText": "Apakah anak aktif bermain dan mendapat stimulasi hari ini?",
+      "isMedicalAssessment": false
+    },
+    {
+      "id": "mon_w1",
+      "frequency": "Mingguan",
+      "category": "Stimulasi",
+      "questionText": "Apakah orang tua sudah melakukan variasi aktivitas stimulasi minggu ini?",
+      "isMedicalAssessment": false
+    },
+    {
+      "id": "mon_m1",
+      "frequency": "Bulanan",
+      "category": "Pertumbuhan",
+      "questionText": "Apakah berat badan, tinggi badan, dan lingkar kepala anak sudah diukur bulan ini?",
+      "isMedicalAssessment": true
+    },
+    {
+      "id": "mon_m2",
+      "frequency": "Bulanan",
+      "category": "Imunisasi",
+      "questionText": "Apakah anak sudah menerima imunisasi sesuai jadwal usianya?",
+      "isMedicalAssessment": true
+    },
+    {
+      "id": "mon_m3",
+      "frequency": "Bulanan",
+      "category": "Perkembangan",
+      "questionText": "Apakah ada milestone perkembangan baru yang teramati bulan ini?",
+      "isMedicalAssessment": true
+    }
+  ],
+  "defaultScheduleCategories": [
+    {
+      "label": "Ibadah",
+      "isActive": true
+    },
+    {
+      "label": "Rutinitas",
+      "isActive": true
+    },
+    {
+      "label": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "label": "Nutrisi",
+      "isActive": true
+    },
+    {
+      "label": "Stimulasi",
+      "isActive": true
+    },
+    {
+      "label": "Olahraga",
+      "isActive": true
+    },
+    {
+      "label": "Istirahat",
+      "isActive": true
+    }
+  ],
+  "defaultScheduleMembers": [
+    {
+      "name": "Amma",
+      "isActive": true
+    },
+    {
+      "name": "Abuy",
+      "isActive": true
+    },
+    {
+      "name": "Alma",
+      "isActive": true
+    }
+  ],
+  "defaultDailySchedules": [
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "04.00",
+      "title": "Bangun Pagi + Minum Air",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Rutinitas",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "04.05 - 04.25",
+      "title": "Shalat Shubuh + Dzikir Pagi",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "04.25 - 04.40",
+      "title": "Baca Al-Qur'an 1 lembar",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "04.40 - 04.50",
+      "title": "Stretching 10 menit + Push Up 8 kali",
+      "pic": "Amma & Abuy",
+      "category": "Olahraga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "05.00 - 05.20",
+      "title": "Cuci Baju",
+      "pic": "Amma",
+      "category": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "05.00 - 06.30",
+      "title": "Masak Pagi",
+      "pic": "Amma",
+      "category": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "06.30 - 06.50",
+      "title": "Mandi + Skincare",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Rutinitas",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "07.00",
+      "title": "Shalat Dhuha",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "07.15 - 07.30",
+      "title": "Sarapan + Minum Vitamin",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Nutrisi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "PAGI",
+      "timeLabel": "07.30 - 10.00",
+      "title": "Bermain dan Belajar",
+      "pic": "Alma",
+      "category": "Stimulasi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SIANG",
+      "timeLabel": "10.00 - 13.00",
+      "title": "Tidur Siang",
+      "pic": "Alma",
+      "category": "Istirahat",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SIANG",
+      "timeLabel": "13.00",
+      "title": "Shalat Dhuhur",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SIANG",
+      "timeLabel": "13.15 - 13.45",
+      "title": "Makan Siang / Snack",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Nutrisi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SIANG",
+      "timeLabel": "13.45 - 16.00",
+      "title": "Belajar dan Bermain",
+      "pic": "Alma",
+      "category": "Stimulasi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SORE",
+      "timeLabel": "16.00",
+      "title": "Shalat Ashar + Dzikir Petang",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SORE",
+      "timeLabel": "16.20 - 17.00",
+      "title": "Bersepeda / Bermain diluar",
+      "pic": "Alma",
+      "category": "Stimulasi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SORE",
+      "timeLabel": "17.00",
+      "title": "Mandi",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Rutinitas",
+      "isActive": true
+    },
+    {
+      "timePeriod": "SORE",
+      "timeLabel": "17.20 - 18.00",
+      "title": "Masak Malam",
+      "pic": "Amma",
+      "category": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "18.00",
+      "title": "Shalat Maghrib",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "18.15",
+      "title": "Angkat Jemuran dan Lipat",
+      "pic": "Amma",
+      "category": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "19.00 - 19.30",
+      "title": "Makan Malam + Minum Vitamin",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Nutrisi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "19.30",
+      "title": "Shalat Isya",
+      "pic": "Amma & Abuy",
+      "category": "Ibadah",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "19.45 - 20.30",
+      "title": "Bermain dan Belajar",
+      "pic": "Alma",
+      "category": "Stimulasi",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "20.30 - 20.50",
+      "title": "Beberes + Cuci Piring + Buang Sampah",
+      "pic": "Abuy",
+      "category": "Rumah Tangga",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "20.50 - 21.00",
+      "title": "Sikat Gigi + Cuci Muka + Skincare",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Rutinitas",
+      "isActive": true
+    },
+    {
+      "timePeriod": "MALAM",
+      "timeLabel": "21.00",
+      "title": "Tidur Malam",
+      "pic": "Amma, Abuy & Alma",
+      "category": "Istirahat",
+      "isActive": true
+    }
+  ],
+  "defaultJournalTags": [
+    {
+      "label": "Momen Harian",
+      "isActive": true
+    },
+    {
+      "label": "Kata Pertama",
+      "isActive": true
+    },
+    {
+      "label": "Langkah Pertama",
+      "isActive": true
+    },
+    {
+      "label": "Menu Favorit",
+      "isActive": true
+    }
+  ]
+}
