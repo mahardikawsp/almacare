@@ -3,7 +3,7 @@ name: Deploy to VPS (Docker + GHCR)
 on:
   push:
     branches:
-      - staging # Ganti ke main jika ingin auto-deploy dari branch main
+      - api # Ganti ke main jika ingin auto-deploy dari branch main
   workflow_dispatch: # Bisa dijalankan manual dari tab Actions
 
 env:
