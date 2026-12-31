@@ -27,7 +27,7 @@ jobs:
           LOWER_REPO=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "app_image=ghcr.io/${LOWER_REPO}:latest" >> "$GITHUB_OUTPUT"
           echo "app_sha=ghcr.io/${LOWER_REPO}:${{ github.sha }}" >> "$GITHUB_OUTPUT"
-          echo "migrate_image=ghcr.io/${LOWER_REPO}-migrate:latest" >> "$GITHUB_OUTPUT"
+          echo "migrate_image=ghcr.io/${LOWER_REPO}:migrate" >> "$GITHUB_OUTPUT"
 
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -46,6 +46,8 @@ jobs:
           file: ./Dockerfile
           target: runner
           push: true
+          provenance: false
+          sbom: false
           tags: |
             ${{ steps.meta.outputs.app_image }}
             ${{ steps.meta.outputs.app_sha }}
@@ -59,6 +61,8 @@ jobs:
           file: ./Dockerfile
           target: builder
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ steps.meta.outputs.migrate_image }}
           cache-from: type=gha,scope=migrate
           cache-to: type=gha,scope=migrate,mode=max
